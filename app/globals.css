@@ -2,82 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-ink-black: #0B0B0C;
+  --color-surface-raised: #111113;
+  --color-surface-card: #17171A;
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.16);
+  --color-primary: #F5F5F6;
+  --color-smoke: #8A8D93;
+  --color-smoke-light: #B8BABF;
+  --color-smoke-muted: #64676D;
+  --color-cherry: #C8102E;
+  --color-cherry-hover: #E0203F;
+  --color-cherry-pressed: #A50D25;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
+    border-color: var(--color-border-hairline);
   }
-  
+
   html {
     font-family: var(--font-sans), system-ui, sans-serif;
-    color: #F2F0EC;
-    background-color: #131317;
+    color: var(--color-primary);
+    background-color: var(--color-ink-black);
+  }
+
+  body {
+    background-color: var(--color-ink-black);
+    color: var(--color-primary);
   }
 }
 
-/* Subtle tactile fine-grain texture overlay */
-.grain-overlay {
-  position: relative;
-}
-.grain-overlay::before {
-  content: "";
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+/* Lightweight dot-matrix film texture (zero SVG feTurbulence paint cost) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
 }
 
-/* Custom dark charcoal scrollbar */
+/* Editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #131317;
+  background: var(--color-ink-black);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #2A2A36;
+  background: #242529;
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E3E50;
+  background: #3A3C42;
 }
 
-/* Dark elevated card surfaces */
-.clean-card {
-  background: #1C1C24;
-  border: 1px solid #2A2A36;
-  border-radius: 1rem;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 
-.clean-card:hover {
-  border-color: rgba(232, 179, 76, 0.35);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4), 0 0 20px -5px rgba(232, 179, 76, 0.08);
-  transform: translateY(-2px);
-}
-
-/* Subtle Link Underline with Warm Amber */
-.clean-link {
-  position: relative;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.clean-link::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 1.5px;
-  bottom: -2px;
-  left: 0;
-  background-color: #E8B34C;
-  transform-origin: bottom right;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.clean-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
+  .animate-fog-slow,
+  .animate-fog-slower {
+    animation: none !important;
+  }
 }

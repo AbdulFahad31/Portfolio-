@@ -1,6 +1,12 @@
 'use client';
 
 import React from 'react';
+import Container from '@/components/ui/Container';
+import SectionHeading from '@/components/ui/SectionHeading';
+import SectionNumber from '@/components/ui/SectionNumber';
+import SpotlightCard from '@/components/ui/SpotlightCard';
+import Pill from '@/components/ui/Pill';
+import { StaggerGroup, StaggerItem } from '@/components/ui/Motion';
 
 export default function Skills() {
   const skillGroups = [
@@ -35,48 +41,48 @@ export default function Skills() {
   ];
 
   return (
-    <section className="relative w-full py-20 md:py-28 border-b border-surface-border bg-surface overflow-hidden" id="skills">
-      {/* Soft ambient glow */}
-      <div className="absolute top-1/3 left-10 w-96 h-96 bg-accent/[0.03] rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="skills"
+      className="relative w-full py-24 md:py-32 border-b border-surface-border bg-ink-black overflow-hidden"
+    >
+      <SectionNumber number="02" />
 
-      <div className="relative max-w-6xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="max-w-2xl mb-12">
-          <span className="text-xs font-bold tracking-wider text-accent uppercase">
-            Technical Skills
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink-900 mt-2">
-            Languages, frameworks, and tools I use daily.
-          </h2>
-        </div>
+      <Container className="relative z-10">
+        <SectionHeading
+          eyebrow="Technical Skills"
+          title="Languages, frameworks, and tools"
+          mutedTitle="I use daily."
+          className="mb-14"
+        />
 
-        {/* Clean Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillGroups.map(group => (
-            <div
-              key={group.category}
-              className="bg-surface-panel border border-surface-border rounded-xl p-6 shadow-sm hover:border-surface-borderLight transition-all duration-200"
-            >
-              <h3 className="text-sm font-bold text-ink-900 tracking-tight mb-4 pb-2 border-b border-surface-border">
-                {group.category}
-              </h3>
-              
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map(skill => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 bg-surface hover:bg-surface-panelHover text-ink-700 hover:text-ink-900 text-xs font-medium rounded-lg border border-surface-border transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          {skillGroups.map(group => {
+            const countLabel = String(group.skills.length).padStart(2, '0');
+            return (
+              <StaggerItem key={group.category}>
+                <SpotlightCard raised className="p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-surface-border">
+                    <h3 className="text-sm font-medium text-primary tracking-tight">
+                      {group.category}
+                    </h3>
+                    <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-pill text-xs font-medium text-cherry bg-cherry/10 border border-cherry-border shrink-0">
+                      {countLabel}
+                    </span>
+                  </div>
 
-      </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map(skill => (
+                      <Pill key={skill} variant="skill">
+                        {skill}
+                      </Pill>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+      </Container>
     </section>
   );
 }

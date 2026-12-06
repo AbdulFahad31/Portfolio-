@@ -1,34 +1,37 @@
 # Abdul Fahad M — Software Developer Portfolio
 
-Production-ready, bespoke developer portfolio built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**. Designed with the **Option A: "Engineer's Terminal"** aesthetic.
+Editorial dark portfolio built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, styled in the **Blackridge Editorial Dark ("Jet Black / Smoke Grey / Cherry Red")** aesthetic.
 
 ---
 
-## Technical Stack & Architecture
+## Design System & Stack
 
 - **Framework**: Next.js 14 (App Router) + TypeScript
-- **Styling**: Tailwind CSS (Dark Terminal theme `#0A0A0B`, Signal Green `#39FF88`, Electric Cyan `#2DE2E6`)
-- **Typography**: Monospace-first (`JetBrains Mono` via `next/font/google`)
-- **Visual Effects**: Custom SVG/Canvas animations, CRT scanline overlay, 1px technical grid, duotone matrix photo treatment with HUD reticle container
-- **Deployment**: Zero-config deployment to Vercel
+- **Styling**: Tailwind CSS (`tailwind.config.ts`) + CSS variables (`app/globals.css`)
+- **Palette**:
+  - Jet Black `#0B0B0C` (primary canvas)
+  - Raised Surface `#121214` / Card `#17171A`
+  - Hairline Borders `rgba(255, 255, 255, 0.08)`
+  - Primary Text `#F5F5F6`
+  - Smoke Grey `#8A8D93` (secondary text, muted UI, headline contrast)
+  - Cherry Red `#C8102E` (hover `#E0203F`, pressed `#A50D25` — sharp accent)
+- **Typography**: `Inter` via `next/font/google` (light `300` display headlines with tight `-0.03em` tracking; system monospace reserved for compact metadata labels)
+- **Motion**: Framer Motion scroll reveals (`FadeUp`, `StaggerGroup`), slow-drifting CSS atmospheric fog, and `prefers-reduced-motion` support
+- **UI Primitives (`components/ui/`)**: `Button`, `Pill`, `SectionHeading`, `Card`, `Container`, `Motion`
 
 ---
 
 ## Sections Included
 
-1. **Top Terminal Bar (`Navbar`)**: Live IST clock, system status, responsive navigation drawer, quick message dispatch button.
-2. **Hero (`Hero`)**: Identity, literal first-person technical overview, status indicator, verified social profile matrix, and a duotone matrix scanline engineer ID frame.
-3. **About (`About`)**: Concrete technical background (B.E. CSE @ SREC, CGPA 8.15), system specification manifest, and core architectural pillars.
-4. **Skills Matrix (`Skills`)**: High-density engineering stack organized across Languages, Frameworks, Cloud & Backend, Databases, AI/Multi-Agent Systems, Tools, and Computer Science Foundations.
-5. **Experience Timeline (`Experience`)**: Git-log styled deployment history with commit hashes, production metrics, and concrete contributions from internships.
-6. **Featured Projects (`Projects`)**: Exactly 3 featured projects, each featuring a bespoke, interactive inline SVG/Canvas animation:
-   - **AmpTrail**: Animated battery charging fill (0→100%), power wattage telemetry, Mapbox mini-map route with animated vehicle blip, and RBAC slot lock toggle.
-   - **ForensiAI**: Vertical laser scanner, drifting anomaly bounding box, CrewAI 4-agent node mesh with pulsing data packets, and live CLI typing log.
-   - **RoadCare**: Asphalt surface defect wireframe with animated object-detection bounding box, Gemini 2.5 Flash inference readout, bouncing GPS pin, and severity gauge.
-   - **More Projects**: Manifest table with Medovate and link to GitHub.
-7. **Competitive Programming & Problem Solving (`ProblemSolving`)**: 4 completely distinct interactive modules for LeetCode, GeeksforGeeks, CodeChef, and SkillRack (with verified 375+ solved transcript metrics and language distribution bar).
-8. **Contact Console (`Contact`)**: Terminal message dispatch console, one-click email copy, direct communication links (Email, Phone, LinkedIn, GitHub, LeetCode), and location metadata.
-9. **Footer (`Footer`)**: Directory structure links, system uptime/status, and back-to-top terminal button.
+1. **Navbar (`Navbar`)**: Sticky blurred-glass navigation bar with red chevron brand mark, muted links, solid light pill CTA, and full-screen mobile drawer.
+2. **Hero (`Hero`)**: Atmospheric radial/fog backdrop with film grain, angular SVG silhouette traced by a thin Cherry Red rim-light, high-contrast B&W portrait blended into the fog, light editorial headline, pill CTAs, outlined social icon buttons, and bottom stats strip.
+3. **About (`About`)**: Two-column editorial layout with narrative on the left and hairline-separated academic spec list on the right.
+4. **Skills (`Skills`)**: Categorized grid with outlined Smoke Grey pill chips that highlight in Cherry Red on hover.
+5. **Experience (`Experience`)**: Vertical timeline with thin hairline rail, Cherry Red node dots, and impact metrics highlighted in red.
+6. **Featured Projects (`Projects`)**: Large cinematic cards for **AmpTrail**, **ForensiAI**, and **RoadCare**, each paired with its custom animated visual recolored to Jet Black / Smoke Grey / Cherry Red, plus a clean archive table for **Medovate** and a GitHub link.
+7. **Problem Solving (`ProblemSolving`)**: Four consistent cards for **LeetCode**, **CodeChef**, **GeeksforGeeks**, and **SkillRack (Verified)** featuring Smoke Grey / Cherry Red distribution bars.
+8. **Contact (`Contact`)**: Direct communication channels with one-click email copy alongside a clean contact form with red focus rings and a Cherry Red pill submit button.
+9. **Footer (`Footer`)**: Minimal top-bordered footer with quick links, palette token swatch detail, and an outlined `Back to top` pill button.
 
 ---
 

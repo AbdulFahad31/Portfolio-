@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -13,7 +11,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-surface text-ink-900 flex flex-col antialiased selection:bg-accent selection:text-surface">
+    <main className="min-h-screen bg-ink-black text-primary flex flex-col antialiased selection:bg-cherry selection:text-primary">
       <Navbar />
       <Hero />
       <About />
